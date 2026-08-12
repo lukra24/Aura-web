@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura — Experience Studio</title>
+    
+    <!-- Tipografía Ultra-Moderna -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            /* Paleta Terracota Neomorfic & Gradient */
+            --grad-primary: linear-gradient(135deg, #C55835 0%, #E86E48 50%, #D94E28 100%);
+            --grad-primary-hover: linear-gradient(135deg, #B24A29 0%, #D65C37 100%);
+            --grad-accent: linear-gradient(135deg, #F4A261 0%, #E76F51 100%);
+            --grad-glass: linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.55) 100%);
+            
+            --primary: #C55835;
+            --primary-glow: rgba(197, 88, 53, 0.3);
+            --text-main: #231B18;
+            --text-muted: #7A6C65;
+            --border-glass: rgba(255, 255, 255, 0.8);
+            --border-subtle: rgba(226, 214, 204, 0.6);
+            
+            --radius-sm: 12px;
+            --radius-md: 18px;
+            --radius-lg: 26px;
+            
+            --shadow-glass: 0 12px 32px 0 rgba(70, 45, 35, 0.06);
+            --shadow-glow: 0 10px 25px -5px rgba(197, 88, 53, 0.4);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            display: flex;
+            height: 100vh;
+            color: var(--text-main);
+            overflow: hidden;
+            background: #F4EFEA;
+            -webkit-font-smoothing: antialiased;
+            position: relative;
+        }
+
+        /* --- FONDO AURORA DUST & MESH ANIMADO --- */
+        body::before {
+            content: '';
+            position: absolute;
+            top: -20%; left: -10%;
+            width: 70vw; height: 70vw;
+            background: radial-gradient(circle, rgba(232, 110, 72, 0.18) 0%, rgba(244, 162, 97, 0.1) 40%, rgba(0,0,0,0) 70%);
+            border-radius: 50%;
+            filter: blur(80px);
+            animation: floatAurora 18s infinite alternate ease-in-out;
+            z-index: 0;
+        }
+
+        body::after {
+            content: '';
+            position: absolute;
+            bottom: -20%; right: -10%;
+            width: 60vw; height: 60vw;
+            background: radial-gradient(circle, rgba(217, 78, 40, 0.12) 0%, rgba(233, 196, 106, 0.15) 50%, rgba(0,0,0,0) 70%);
+            border-radius: 50%;
+            filter: blur(90px);
+            animation: floatAurora 22s infinite alternate-reverse ease-in-out;
+            z-index: 0;
+        }
+
+        @keyframes floatAurora {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(60px, 40px) scale(1.1); }
+            100% { transform: translate(-40px, 80px) scale(0.95); }
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        /* --- PANTALLA LOGIN OVERLAY --- */
+        .login-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            background: rgba(244, 239, 234, 0.65);
+            backdrop-filter: blur(25px);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .login-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(1.05);
+        }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-lg);
+            padding: 42px 36px;
+            width: 100%;
+            max-width: 440px;
+            box-shadow: 0 20px 50px rgba(70, 45, 35, 0.12);
+            text-align: center;
+            animation: modalIn 0.5s ease;
+        }
+
+        @keyframes modalIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .btn-gmail {
+            width: 100%;
+            background: #FFFFFF;
+            color: #333333;
+            border: 1px solid var(--border-subtle);
+            padding: 14px;
+            border-radius: var(--radius-md);
+            font-size: 14.5px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+
+        .btn-gmail:hover {
+            background: #F8F9FA;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+            transform: translateY(-1px);
+        }
+
+        .login-divider {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .login-divider::before, .login-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border-subtle);
+        }
+
+        .login-divider span { padding: 0 12px; }
+
+        /* --- TOAST NOTIFICATIONS --- */
+        #toast-container {
+            position: fixed;
+            top: 24px; right: 28px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .toast {
+            background: var(--grad-glass);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border-glass);
+            padding: 14px 22px;
+            border-radius: var(--radius-md);
+            box-shadow: 0 14px 30px rgba(40, 25, 20, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 14px;
+            font-weight: 700;
+            animation: toastIn 0.4s cubic-bezier(0.16, 1, 0.3, 1), toastOut 0.4s 2.6s forwards;
+        }
+
+        @keyframes toastIn { from { transform: translateY(-20px) scale(0.9); opacity: 0; } to { transform: translateY(0) scale(1); opacity: 1; } }
+        @keyframes toastOut { to { transform: translateY(-10px); opacity: 0; } }
+
+        /* --- NAV LATERAL --- */
+        nav {
+            width: 290px;
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(20px);
+            border-right: 1px solid var(--border-glass);
+            display: flex;
+            flex-direction: column;
+            padding: 34px 22px;
+            justify-content: space-between;
+            z-index: 10;
+            box-shadow: 5px 0 25px rgba(0,0,0,0.02);
+        }
+
+        .brand-container {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 0 6px 28px 6px;
+            border-bottom: 1px solid var(--border-subtle);
+            margin-bottom: 24px;
+        }
+
+        .brand-name {
+            font-size: 28px;
+            font-weight: 800;
+            background: var(--grad-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-section { display: flex; flex-direction: column; gap: 8px; }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            padding: 13px 18px;
+            text-align: left;
+            font-size: 14.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            border-radius: var(--radius-md);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .nav-btn .icon-box {
+            width: 38px; height: 38px;
+            border-radius: var(--radius-sm);
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.7);
+            color: var(--text-main);
+            transform: translateX(4px);
+        }
+
+        .nav-btn:hover .icon-box {
+            color: var(--primary);
+            border-color: var(--primary-glow);
+            box-shadow: 0 4px 12px rgba(197, 88, 53, 0.15);
+        }
+
+        .nav-btn.active {
+            background: var(--grad-primary);
+            color: #FFFFFF;
+            font-weight: 700;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .nav-btn.active .icon-box {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: transparent;
+            color: #FFFFFF;
+        }
+
+        /* --- DASHBOARD MAIN CONTAINER --- */
+        main {
+            flex-grow: 1;
+            padding: 40px 56px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            z-index: 1;
+        }
+
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+            background: var(--grad-glass);
+            backdrop-filter: blur(16px);
+            padding: 24px 34px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-glass);
+            box-shadow: var(--shadow-glass);
+        }
+
+        .greeting-box h1 {
+            font-size: 26px;
+            background: linear-gradient(90deg, #231B18 0%, #6E5349 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .greeting-box p {
+            margin: 4px 0 0;
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .stats-pills { display: flex; gap: 14px; }
+
+        .stat-pill {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid var(--border-glass);
+            padding: 10px 20px;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13.5px;
+            font-weight: 700;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.03);
+        }
+
+        .stat-pill i {
+            background: var(--grad-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- CARDS & GLASS STRUCTURE --- */
+        .page { display: none; animation: pageIn 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+        .page.active { display: block; }
+
+        @keyframes pageIn {
+            from { opacity: 0; transform: translateY(12px) scale(0.99); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(16px);
+            padding: 32px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-glass);
+            box-shadow: var(--shadow-glass);
+            margin-bottom: 28px;
+            max-width: 720px;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: rgba(255, 255, 255, 1);
+            box-shadow: 0 16px 40px rgba(50, 30, 20, 0.08);
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 14px 18px;
+            margin-bottom: 22px;
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 14.5px;
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.8);
+            transition: all 0.25s ease;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: #FFFFFF;
+            box-shadow: 0 0 0 4px rgba(197, 88, 53, 0.12);
+        }
+
+        button.action-btn {
+            background: var(--grad-primary);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-size: 14.5px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: var(--shadow-glow);
+        }
+
+        button.action-btn:hover {
+            background: var(--grad-primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(197, 88, 53, 0.45);
+        }
+
+        /* TOOLBAR & PROGRESO */
+        .task-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            max-width: 720px;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 6px;
+            background: rgba(220, 208, 198, 0.4);
+            padding: 5px;
+            border-radius: var(--radius-md);
+        }
+
+        .filter-btn {
+            background: none;
+            border: none;
+            padding: 7px 16px;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: 0.2s;
+        }
+
+        .filter-btn.active {
+            background: #FFFFFF;
+            color: var(--primary);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .progress-bar-container {
+            width: 100%; height: 10px;
+            background: rgba(226, 214, 204, 0.6);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 24px;
+            max-width: 720px;
+            padding: 2px;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #C55835 0%, #F4A261 50%, #2A9D8F 100%);
+            width: 0%;
+            border-radius: 20px;
+            transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* LISTAS DE ELEMENTOS */
+        .item-list { margin-top: 10px; max-width: 720px; }
+
+        .item {
+            padding: 18px 24px;
+            border-radius: var(--radius-md);
+            margin-bottom: 14px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-glass);
+            border-left: 6px solid var(--primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow-glass);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .item:hover {
+            transform: translateX(6px) scale(1.005);
+            background: #FFFFFF;
+            box-shadow: 0 10px 24px rgba(0,0,0,0.05);
+        }
+
+        .item.completed {
+            opacity: 0.55;
+            background: rgba(245, 240, 235, 0.6);
+        }
+
+        .item.completed .item-title { text-decoration: line-through; }
+
+        .custom-checkbox {
+            width: 22px; height: 22px;
+            border-radius: 7px;
+            border: 2px solid var(--border-subtle);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.25s;
+            margin-right: 14px;
+        }
+
+        .item.completed .custom-checkbox {
+            background: var(--grad-accent);
+            border-color: transparent;
+            color: white;
+        }
+
+        .delete-btn {
+            background: transparent;
+            color: var(--text-muted);
+            border: none;
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .delete-btn:hover {
+            background: #FEE2E2;
+            color: #DC2626;
+        }
+
+        /* MOOD CONTAINER */
+        .mood-container { display: flex; gap: 14px; justify-content: space-around; }
+
+        .mood-btn {
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-md);
+            padding: 22px 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+            color: var(--text-muted);
+        }
+
+        .mood-btn i { font-size: 34px; transition: transform 0.3s; }
+        .mood-btn span { font-size: 13px; font-weight: 700; }
+
+        .mood-btn:hover {
+            transform: translateY(-6px);
+            background: #FFFFFF;
+            color: var(--primary);
+            box-shadow: 0 14px 28px rgba(197, 88, 53, 0.15);
+            border-color: rgba(197, 88, 53, 0.3);
+        }
+
+        .mood-badge {
+            padding: 10px 18px;
+            border-radius: 30px;
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        /* CHATBOT */
+        .chat-box {
+            height: 380px;
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            overflow-y: auto;
+            margin-bottom: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            background: rgba(248, 244, 239, 0.5);
+        }
+
+        .msg {
+            padding: 14px 22px;
+            border-radius: 20px;
+            max-width: 75%;
+            font-size: 14.5px;
+            line-height: 1.5;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+
+        .msg.user {
+            background: var(--grad-primary);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .msg.bot {
+            background: #FFFFFF;
+            color: var(--text-main);
+            border: 1px solid var(--border-glass);
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+
+        .chip-btn {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid var(--border-glass);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+
+        .chip-btn:hover {
+            background: var(--grad-primary);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 12px rgba(197, 88, 53, 0.25);
+        }
+
+        /* PROFILE BAR EN SIDENAV */
+        .user-profile-card {
+            background: var(--grad-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .user-avatar {
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            background: var(--grad-primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 16px;
+            box-shadow: 0 4px 10px rgba(197, 88, 53, 0.3);
+        }
+
+        .user-info { flex-grow: 1; overflow: hidden; }
+        .user-info .name { font-size: 13.5px; font-weight: 700; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .user-info .email { font-size: 11px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        .btn-logout {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 6px;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .btn-logout:hover { color: #DC2626; }
+    </style>
+</head>
+<body>
+
+    <!-- Container Notificaciones Toast -->
+    <div id="toast-container"></div>
+
+    <!-- PANTALLA DE INICIO DE SESIÓN / PERSONALIZACIÓN -->
+    <div id="login-screen" class="login-overlay">
+        <div class="login-card">
+            <svg width="50" height="50" viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom: 14px;">
+                <defs>
+                    <linearGradient id="auraGradLogin" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#C55835"/>
+                        <stop offset="50%" stop-color="#E86E48"/>
+                        <stop offset="100%" stop-color="#D94E28"/>
+                    </linearGradient>
+                </defs>
+                <path d="M 12 14 C 12 7.37 17.37 2 24 2 L 72 2 L 92 22 L 92 106 C 92 112.63 86.63 118 80 118 L 24 118 C 17.37 118 12 112.63 12 106 Z" fill="url(#auraGradLogin)"/>
+                <circle cx="52" cy="50" r="19" fill="#FFFFFF"/>
+                <circle cx="52" cy="50" r="2.5" fill="#C55835"/>
+            </svg>
+            <h2 style="font-size: 26px; color: var(--text-main); margin-bottom: 6px;">Bienvenido a Aura</h2>
+            <p style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 24px;">Configura tu perfil para sincronizar tu espacio</p>
+            
+            <button class="btn-gmail" onclick="loginWithGmailQuick()">
+                <i class="fa-brands fa-google" style="color: #EA4335; font-size: 18px;"></i>
+                <span>Continuar con Gmail</span>
+            </button>
+
+            <div class="login-divider"><span>o ingresa tus datos</span></div>
+
+            <div style="text-align: left;">
+                <label>Tu Nombre completo</label>
+                <input type="text" id="login-name-input" placeholder="Ej: Sofía Martínez">
+
+                <label>Correo electrónico (Gmail)</label>
+                <input type="email" id="login-email-input" placeholder="sofia@gmail.com">
+            </div>
+
+            <button class="action-btn" style="width: 100%; margin-top: 10px;" onclick="handleManualLogin()">
+                Ingresar a mi Studio <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Navegación Lateral -->
+    <nav>
+        <div>
+            <div class="brand-container">
+                <svg width="42" height="50" viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="auraGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#C55835"/>
+                            <stop offset="50%" stop-color="#E86E48"/>
+                            <stop offset="100%" stop-color="#D94E28"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M 12 14 C 12 7.37 17.37 2 24 2 L 72 2 L 92 22 L 92 106 C 92 112.63 86.63 118 80 118 L 24 118 C 17.37 118 12 112.63 12 106 Z" fill="url(#auraGrad)"/>
+                    <path d="M 52 14 L 52 25 M 28 24 L 37 32 M 76 24 L 67 32 M 17 40 L 29 42 M 87 40 L 75 42" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="52" cy="50" r="23" stroke="#FFFFFF" stroke-width="4" fill="none"/>
+                    <circle cx="52" cy="50" r="19" fill="#FFFFFF"/>
+                    <circle cx="52" cy="50" r="2.5" fill="#C55835"/>
+                    <path d="M 52 50 L 41 41 M 52 50 L 66 39" stroke="#C55835" stroke-width="4" stroke-linecap="round"/>
+                    <line x1="12" y1="62" x2="92" y2="62" stroke="#FFFFFF" stroke-width="3.5"/>
+                    <line x1="26" y1="78" x2="78" y2="78" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+                    <line x1="26" y1="90" x2="78" y2="90" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+                    <line x1="26" y1="102" x2="78" y2="102" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+                <h2 class="brand-name">Aura</h2>
+            </div>
+
+            <div class="nav-section">
+                <button class="nav-btn active" onclick="showPage('alarms', this)">
+                    <div class="icon-box"><i class="fa-regular fa-clock"></i></div>
+                    <span>Alarmas</span>
+                </button>
+                <button class="nav-btn" onclick="showPage('calendar', this)">
+                    <div class="icon-box"><i class="fa-regular fa-calendar-check"></i></div>
+                    <span>Agenda</span>
+                </button>
+                <button class="nav-btn" onclick="showPage('notes', this)">
+                    <div class="icon-box"><i class="fa-regular fa-file-lines"></i></div>
+                    <span>Notas</span>
+                </button>
+                <button class="nav-btn" onclick="showPage('mood', this)">
+                    <div class="icon-box"><i class="fa-regular fa-face-smile"></i></div>
+                    <span>Estado de Ánimo</span>
+                </button>
+                <button class="nav-btn" onclick="showPage('chat', this)">
+                    <div class="icon-box"><i class="fa-regular fa-comments"></i></div>
+                    <span>Chatbot Aura</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- PERFIL DE USUARIO EN BARRA LATERAL -->
+        <div class="user-profile-card">
+            <div class="user-avatar" id="sidebar-avatar">U</div>
+            <div class="user-info">
+                <div class="name" id="sidebar-name">Usuario</div>
+                <div class="email" id="sidebar-email">usuario@gmail.com</div>
+            </div>
+            <button class="btn-logout" onclick="logout()" title="Cerrar sesión">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Área Principal -->
+    <main>
+        <!-- Banner Superior -->
+        <header class="top-header">
+            <div class="greeting-box">
+                <h1 id="greeting-title">¡Buenos días!</h1>
+                <p id="greeting-sub">Tu espacio interactivo personal está listo.</p>
+            </div>
+            <div class="stats-pills">
+                <div class="stat-pill">
+                    <i class="fa-solid fa-list-check"></i>
+                    <span id="stat-tasks">0 Pendientes</span>
+                </div>
+                <div class="stat-pill">
+                    <i class="fa-regular fa-bell"></i>
+                    <span id="stat-alarms">0 Alarmas</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- 1. ALARMAS -->
+        <div id="alarms-page" class="page active">
+            <div class="card">
+                <label>Programar Nueva Alarma</label>
+                <input type="time" id="alarm-time">
+                <button class="action-btn" onclick="addAlarm()">
+                    <i class="fa-solid fa-plus"></i> Añadir Alarma
+                </button>
+            </div>
+            <div class="item-list" id="alarm-list"></div>
+        </div>
+
+        <!-- 2. AGENDA -->
+        <div id="calendar-page" class="page">
+            <div class="task-toolbar">
+                <div class="filter-tabs">
+                    <button class="filter-btn active" onclick="setTaskFilter('all', this)">Todas</button>
+                    <button class="filter-btn" onclick="setTaskFilter('pending', this)">Pendientes</button>
+                    <button class="filter-btn" onclick="setTaskFilter('completed', this)">Completadas</button>
+                </div>
+                <span id="progress-text" style="font-size: 13px; font-weight: 800; color: var(--primary);">0% Completado</span>
+            </div>
+
+            <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="progress-fill"></div>
+            </div>
+
+            <div class="card">
+                <label>Título de la Tarea</label>
+                <input type="text" id="task-title" placeholder="Ej: Rediseño de marca Aura">
+                
+                <label>Detalles o notas</label>
+                <textarea id="task-desc" rows="2" placeholder="Describe los puntos clave..."></textarea>
+                
+                <label>Fecha y Hora</label>
+                <input type="datetime-local" id="task-date">
+                
+                <label>Color de Prioridad</label>
+                <input type="color" id="task-color" value="#C55835" style="height: 42px; padding: 2px;">
+                
+                <button class="action-btn" onclick="addTask()">
+                    <i class="fa-solid fa-calendar-plus"></i> Guardar en Agenda
+                </button>
+            </div>
+
+            <div class="item-list" id="task-list"></div>
+        </div>
+
+        <!-- 3. NOTAS -->
+        <div id="notes-page" class="page">
+            <div class="card">
+                <label>Filtro en tiempo real</label>
+                <input type="text" id="note-search" placeholder="Escribe para buscar..." onkeyup="renderNotes()">
+            </div>
+            <div class="card">
+                <label>Crear Anotación</label>
+                <textarea id="note-text" rows="4" placeholder="Escribe tus ideas brillantes..."></textarea>
+                <button class="action-btn" onclick="addNote()">
+                    <i class="fa-solid fa-floppy-disk"></i> Guardar Nota
+                </button>
+            </div>
+            <div class="item-list" id="note-list"></div>
+        </div>
+
+        <!-- 4. ESTADO DE ÁNIMO -->
+        <div id="mood-page" class="page">
+            <div class="card">
+                <label>Selecciona tu emoción del día</label>
+                <div class="mood-container">
+                    <button class="mood-btn" onclick="addMood('Energizado', 'fa-regular fa-face-smile-beam', 'linear-gradient(135deg, #C55835, #F4A261)')">
+                        <i class="fa-regular fa-face-smile-beam"></i>
+                        <span>Energizado</span>
+                    </button>
+                    <button class="mood-btn" onclick="addMood('En Paz', 'fa-regular fa-face-smile', 'linear-gradient(135deg, #2A9D8F, #E9C46A)')">
+                        <i class="fa-regular fa-face-smile"></i>
+                        <span>En Paz</span>
+                    </button>
+                    <button class="mood-btn" onclick="addMood('Pensativo', 'fa-regular fa-face-meh', 'linear-gradient(135deg, #708090, #A8B5C2)')">
+                        <i class="fa-regular fa-face-meh"></i>
+                        <span>Pensativo</span>
+                    </button>
+                    <button class="mood-btn" onclick="addMood('Estresado', 'fa-regular fa-face-frown', 'linear-gradient(135deg, #B23B23, #E76F51)')">
+                        <i class="fa-regular fa-face-frown"></i>
+                        <span>Estresado</span>
+                    </button>
+                    <button class="mood-btn" onclick="addMood('Exhausto', 'fa-regular fa-face-tired', 'linear-gradient(135deg, #6C5B7B, #C06C84)')">
+                        <i class="fa-regular fa-face-tired"></i>
+                        <span>Exhausto</span>
+                    </button>
+                </div>
+            </div>
+            <h3 style="margin-top: 20px;">Registro de Emociones</h3>
+            <div class="mood-history" id="mood-list" style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px;"></div>
+        </div>
+
+        <!-- 5. CHATBOT -->
+        <div id="chat-page" class="page">
+            <div class="card" style="max-width: 100%;">
+                <div style="display:flex; gap:10px; margin-bottom: 14px;">
+                    <button class="chip-btn" onclick="sendChipMessage('¿Qué tareas tengo agendadas?')">📅 Tareas agendadas</button>
+                    <button class="chip-btn" onclick="sendChipMessage('¿Cuáles son mis alarmas?')">⏰ Alarmas activas</button>
+                    <button class="chip-btn" onclick="sendChipMessage('Muestra mi última nota')">📝 Última nota</button>
+                </div>
+                <div class="chat-box" id="chat-box">
+                    <div class="msg bot" id="bot-welcome-msg">¡Hola! Soy tu asistente Aura. ¿En qué puedo ayudarte hoy?</div>
+                </div>
+                <div style="display:flex; gap:12px;">
+                    <input type="text" id="chat-input" placeholder="Escribe a Aura..." onkeypress="handleChatEnter(event)" style="margin:0;">
+                    <button class="action-btn" onclick="sendMessage()">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // ESTADO GLOBAL & USUARIO
+        let currentUser = JSON.parse(localStorage.getItem('auraUser')) || null;
+
+        let appData = JSON.parse(localStorage.getItem('auraAssistantData')) || {
+            alarms: [],
+            tasks: [],
+            notes: [],
+            moods: []
+        };
+
+        let currentTaskFilter = 'all';
+
+        // GESTIÓN DE LOGIN Y USUARIO
+        function checkAuth() {
+            const loginScreen = document.getElementById('login-screen');
+            if(!currentUser) {
+                loginScreen.classList.remove('hidden');
+            } else {
+                loginScreen.classList.add('hidden');
+                updateUserProfile();
+                updateHeaderStats();
+            }
+        }
+
+        function loginWithGmailQuick() {
+            // Simulación rápida de Auth con Gmail
+            currentUser = {
+                name: "Alex Rivera",
+                email: "alex.rivera@gmail.com"
+            };
+            localStorage.setItem('auraUser', JSON.stringify(currentUser));
+            showToast("¡Sesión iniciada con Gmail!", "fa-brands fa-google");
+            checkAuth();
+        }
+
+        function handleManualLogin() {
+            const name = document.getElementById('login-name-input').value.trim();
+            const email = document.getElementById('login-email-input').value.trim();
+
+            if(!name || !email) {
+                return showToast("Por favor completa tu nombre y correo", "fa-exclamation-circle");
+            }
+
+            if(!email.toLowerCase().includes('@gmail.com') && !email.toLowerCase().includes('@')) {
+                return showToast("Ingresa un correo de Gmail válido", "fa-envelope");
+            }
+
+            currentUser = { name, email };
+            localStorage.setItem('auraUser', JSON.stringify(currentUser));
+            showToast(`¡Bienvenido/a, ${name}!`);
+            checkAuth();
+        }
+
+        function logout() {
+            localStorage.removeItem('auraUser');
+            currentUser = null;
+            document.getElementById('login-name-input').value = '';
+            document.getElementById('login-email-input').value = '';
+            checkAuth();
+            showToast("Sesión cerrada correctamente", "fa-arrow-right-from-bracket");
+        }
+
+        function updateUserProfile() {
+            if(!currentUser) return;
+            // Avatar (Inicial)
+            const initial = currentUser.name.charAt(0).toUpperCase();
+            document.getElementById('sidebar-avatar').innerText = initial;
+            document.getElementById('sidebar-name').innerText = currentUser.name;
+            document.getElementById('sidebar-email').innerText = currentUser.email;
+
+            // Actualizar mensaje de bienvenida en chat
+            const welcomeChat = document.getElementById('bot-welcome-msg');
+            if(welcomeChat) {
+                welcomeChat.innerText = `¡Hola, ${currentUser.name.split(' ')[0]}! Soy tu asistente Aura. ¿En qué puedo ayudarte hoy?`;
+            }
+        }
+
+        function saveData() {
+            localStorage.setItem('auraAssistantData', JSON.stringify(appData));
+            updateHeaderStats();
+        }
+
+        function showToast(message, icon = 'fa-check-circle') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `<i class="fa-solid ${icon}" style="color: var(--primary);"></i> <span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        function updateHeaderStats() {
+            const hour = new Date().getHours();
+            const title = document.getElementById('greeting-title');
+            const firstName = currentUser ? currentUser.name.split(' ')[0] : 'Usuario';
+
+            if (hour < 12) title.innerText = `¡Buenos días, ${firstName}!`;
+            else if (hour < 19) title.innerText = `¡Buenas tardes, ${firstName}!`;
+            else title.innerText = `¡Buenas noches, ${firstName}!`;
+
+            const pendingCount = appData.tasks.filter(t => !t.completed).length;
+            document.getElementById('stat-tasks').innerText = `${pendingCount} Pendientes`;
+            document.getElementById('stat-alarms').innerText = `${appData.alarms.length} Alarmas`;
+        }
+
+        function showPage(pageId, btn) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(pageId + '-page').classList.add('active');
+            btn.classList.add('active');
+        }
+
+        // ALARMAS
+        function addAlarm() {
+            const time = document.getElementById('alarm-time').value;
+            if(!time) return showToast("Selecciona una hora", "fa-exclamation-circle");
+            appData.alarms.push({ time, active: true, id: Date.now() });
+            saveData();
+            renderAlarms();
+            document.getElementById('alarm-time').value = '';
+            showToast("Alarma configurada");
+        }
+
+        function renderAlarms() {
+            const list = document.getElementById('alarm-list');
+            list.innerHTML = '';
+            appData.alarms.forEach(a => {
+                list.innerHTML += `
+                <div class="item">
+                    <div style="display:flex; align-items:center; gap:14px;">
+                        <i class="fa-regular fa-clock" style="color: var(--primary); font-size: 20px;"></i>
+                        <strong style="font-size: 16px;">${a.time} hs</strong>
+                    </div>
+                    <button class="delete-btn" onclick="deleteItem('alarms', ${a.id})">
+                        <i class="fa-regular fa-trash-can"></i>
+                    </button>
+                </div>`;
+            });
+        }
+
+        // TAREAS
+        function addTask() {
+            const title = document.getElementById('task-title').value;
+            const desc = document.getElementById('task-desc').value;
+            const date = document.getElementById('task-date').value;
+            const color = document.getElementById('task-color').value;
+
+            if(!title || !date) return showToast("Completa los datos", "fa-exclamation-circle");
+            
+            appData.tasks.push({ title, desc, date, color, completed: false, id: Date.now() });
+            saveData();
+            renderTasks();
+            document.getElementById('task-title').value = '';
+            document.getElementById('task-desc').value = '';
+            document.getElementById('task-date').value = '';
+            showToast("Tarea agendada");
+        }
+
+        function toggleTask(id) {
+            const task = appData.tasks.find(t => t.id === id);
+            if(task) {
+                task.completed = !task.completed;
+                saveData();
+                renderTasks();
+            }
+        }
+
+        function setTaskFilter(filter, btn) {
+            currentTaskFilter = filter;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderTasks();
+        }
+
+        function renderTasks() {
+            const list = document.getElementById('task-list');
+            list.innerHTML = '';
+            
+            let filtered = appData.tasks;
+            if(currentTaskFilter === 'pending') filtered = appData.tasks.filter(t => !t.completed);
+            if(currentTaskFilter === 'completed') filtered = appData.tasks.filter(t => t.completed);
+
+            const completedCount = appData.tasks.filter(t => t.completed).length;
+            const percent = appData.tasks.length ? Math.round((completedCount / appData.tasks.length) * 100) : 0;
+            document.getElementById('progress-fill').style.width = percent + '%';
+            document.getElementById('progress-text').innerText = `${percent}% Completado`;
+
+            filtered.sort((a, b) => new Date(a.date) - new Date(b.date)).forEach(t => {
+                const formattedDate = new Date(t.date).toLocaleString('es-ES', { dateStyle: 'short', timeStyle: 'short' });
+                list.innerHTML += `
+                <div class="item ${t.completed ? 'completed' : ''}" style="border-left-color: ${t.color}">
+                    <div style="display:flex; align-items:center;">
+                        <div class="custom-checkbox" onclick="toggleTask(${t.id})">
+                            ${t.completed ? '<i class="fa-solid fa-check" style="font-size:11px;"></i>' : ''}
+                        </div>
+                        <div>
+                            <strong class="item-title">${t.title}</strong> 
+                            <span style="color: var(--text-muted); font-size: 12px; margin-left: 8px;">
+                                <i class="fa-regular fa-calendar"></i> ${formattedDate}
+                            </span><br>
+                            <span style="color: var(--text-muted); font-size: 13.5px;">${t.desc}</span>
+                        </div>
+                    </div>
+                    <button class="delete-btn" onclick="deleteItem('tasks', ${t.id})">
+                        <i class="fa-regular fa-trash-can"></i>
+                    </button>
+                </div>`;
+            });
+        }
+
+        // NOTAS
+        function addNote() {
+            const text = document.getElementById('note-text').value;
+            if(!text) return showToast("Escribe algo...", "fa-exclamation-circle");
+            appData.notes.push({ text, date: new Date().toLocaleDateString(), id: Date.now() });
+            saveData();
+            renderNotes();
+            document.getElementById('note-text').value = '';
+            showToast("Nota guardada");
+        }
+
+        function renderNotes() {
+            const list = document.getElementById('note-list');
+            const search = document.getElementById('note-search')?.value.toLowerCase() || '';
+            list.innerHTML = '';
+            
+            appData.notes.filter(n => n.text.toLowerCase().includes(search)).forEach(n => {
+                list.innerHTML += `
+                <div class="item" style="border-left-color: var(--primary)">
+                    <div>
+                        <small style="color: var(--text-muted); display: block; margin-bottom: 4px;">${n.date}</small>
+                        <span>${n.text}</span>
+                    </div>
+                    <button class="delete-btn" onclick="deleteItem('notes', ${n.id})">
+                        <i class="fa-regular fa-trash-can"></i>
+                    </button>
+                </div>`;
+            });
+        }
+
+        // MOOD
+        function addMood(name, iconClass, gradColor) {
+            const date = new Date().toLocaleDateString();
+            appData.moods = appData.moods.filter(m => m.date !== date);
+            appData.moods.push({ name, iconClass, gradColor, date });
+            saveData();
+            renderMoods();
+            showToast(`Ánimo: ${name}`);
+        }
+
+        function renderMoods() {
+            const list = document.getElementById('mood-list');
+            list.innerHTML = '';
+            appData.moods.slice(-8).forEach(m => {
+                list.innerHTML += `
+                <div class="mood-badge" style="background: ${m.gradColor}">
+                    <i class="${m.iconClass}"></i> ${m.date}: ${m.name}
+                </div>`;
+            });
+        }
+
+        // CHATBOT
+        function handleChatEnter(e) { if(e.key === 'Enter') sendMessage(); }
+        function sendChipMessage(txt) { document.getElementById('chat-input').value = txt; sendMessage(); }
+
+        function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const msg = input.value.trim();
+            if(!msg) return;
+
+            addChatMessage(msg, 'user');
+            input.value = '';
+
+            setTimeout(() => {
+                const response = generateBotResponse(msg.toLowerCase());
+                addChatMessage(response, 'bot');
+            }, 500);
+        }
+
+        function addChatMessage(text, sender) {
+            const box = document.getElementById('chat-box');
+            box.innerHTML += `<div class="msg ${sender}">${text}</div>`;
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function generateBotResponse(msg) {
+            const firstName = currentUser ? currentUser.name.split(' ')[0] : '';
+            if (msg.includes('alarma')) {
+                return appData.alarms.length ? `${firstName}, tienes ${appData.alarms.length} alarma(s): ` + appData.alarms.map(a => a.time + ' hs').join(', ') : `${firstName}, no tienes alarmas configuradas.`;
+            }
+            if (msg.includes('tarea') || msg.includes('agenda')) {
+                const pending = appData.tasks.filter(t => !t.completed);
+                return pending.length ? `${firstName}, tienes ${pending.length} tarea(s) pendiente(s): ` + pending.map(t => t.title).join(', ') : `¡Genial ${firstName}! No tienes tareas pendientes.`;
+            }
+            if (msg.includes('nota')) {
+                return appData.notes.length ? `Tu última nota guardada dice: "${appData.notes[appData.notes.length-1].text}"` : "No tienes notas guardadas aún.";
+            }
+            return `Puedo ayudarte a revisar tus 'alarmas', 'tareas' o 'notas', ${firstName}. ¿Qué te gustaría consultar?`;
+        }
+
+        function deleteItem(category, id) {
+            appData[category] = appData[category].filter(item => item.id !== id);
+            saveData();
+            if(category === 'alarms') renderAlarms();
+            if(category === 'tasks') renderTasks();
+            if(category === 'notes') renderNotes();
+            showToast("Eliminado con éxito");
+        }
+
+        // Inicialización
+        checkAuth();
+        renderAlarms();
+        renderTasks();
+        renderNotes();
+        renderMoods();
+    </script>
+</body>
+</html>
