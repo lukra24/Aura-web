@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Aura — Experience Studio</title>
     
     <!-- Tipografía Ultra-Moderna -->
@@ -58,6 +58,7 @@
             filter: blur(80px);
             animation: floatAurora 18s infinite alternate ease-in-out;
             z-index: 0;
+            pointer-events: none;
         }
 
         body::after {
@@ -70,6 +71,7 @@
             filter: blur(90px);
             animation: floatAurora 22s infinite alternate-reverse ease-in-out;
             z-index: 0;
+            pointer-events: none;
         }
 
         @keyframes floatAurora {
@@ -89,12 +91,14 @@
             position: fixed;
             top: 0; left: 0;
             width: 100vw; height: 100vh;
-            background: rgba(244, 239, 234, 0.65);
+            background: rgba(244, 239, 234, 0.75);
             backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
             z-index: 10000;
             display: flex;
             align-items: center;
             justify-content: center;
+            padding: 16px;
             transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
@@ -105,11 +109,12 @@
         }
 
         .login-card {
-            background: rgba(255, 255, 255, 0.85);
+            background: rgba(255, 255, 255, 0.9);
             backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
             border: 1px solid var(--border-glass);
             border-radius: var(--radius-lg);
-            padding: 42px 36px;
+            padding: 36px 28px;
             width: 100%;
             max-width: 440px;
             box-shadow: 0 20px 50px rgba(70, 45, 35, 0.12);
@@ -174,11 +179,13 @@
             display: flex;
             flex-direction: column;
             gap: 12px;
+            pointer-events: none;
         }
 
         .toast {
             background: var(--grad-glass);
             backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
             border: 1px solid var(--border-glass);
             padding: 14px 22px;
             border-radius: var(--radius-md);
@@ -189,6 +196,7 @@
             font-size: 14px;
             font-weight: 700;
             animation: toastIn 0.4s cubic-bezier(0.16, 1, 0.3, 1), toastOut 0.4s 2.6s forwards;
+            pointer-events: auto;
         }
 
         @keyframes toastIn { from { transform: translateY(-20px) scale(0.9); opacity: 0; } to { transform: translateY(0) scale(1); opacity: 1; } }
@@ -197,8 +205,10 @@
         /* --- NAV LATERAL --- */
         nav {
             width: 290px;
+            flex-shrink: 0;
             background: rgba(255, 255, 255, 0.65);
             backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
             border-right: 1px solid var(--border-glass);
             display: flex;
             flex-direction: column;
@@ -255,6 +265,7 @@
             justify-content: center;
             color: var(--text-muted);
             transition: all 0.3s ease;
+            flex-shrink: 0;
         }
 
         .nav-btn:hover {
@@ -299,6 +310,7 @@
             margin-bottom: 32px;
             background: var(--grad-glass);
             backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
             padding: 24px 34px;
             border-radius: var(--radius-lg);
             border: 1px solid var(--border-glass);
@@ -335,9 +347,7 @@
         }
 
         .stat-pill i {
-            background: var(--grad-primary);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: var(--primary);
         }
 
         /* --- CARDS & GLASS STRUCTURE --- */
@@ -352,6 +362,7 @@
         .card {
             background: rgba(255, 255, 255, 0.75);
             backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
             padding: 32px;
             border-radius: var(--radius-lg);
             border: 1px solid var(--border-glass);
@@ -383,7 +394,7 @@
             border: 1px solid var(--border-subtle);
             border-radius: var(--radius-md);
             font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 14.5px;
+            font-size: 16px; /* Evita zoom automático molesto en iOS */
             color: var(--text-main);
             background: rgba(255, 255, 255, 0.8);
             transition: all 0.25s ease;
@@ -482,6 +493,7 @@
             margin-bottom: 14px;
             background: rgba(255, 255, 255, 0.85);
             backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
             border: 1px solid var(--border-glass);
             border-left: 6px solid var(--primary);
             display: flex;
@@ -514,6 +526,7 @@
             justify-content: center;
             transition: all 0.25s;
             margin-right: 14px;
+            flex-shrink: 0;
         }
 
         .item.completed .custom-checkbox {
@@ -595,10 +608,11 @@
         .msg {
             padding: 14px 22px;
             border-radius: 20px;
-            max-width: 75%;
+            max-width: 80%;
             font-size: 14.5px;
             line-height: 1.5;
             box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            word-break: break-word;
         }
 
         .msg.user {
@@ -615,6 +629,13 @@
             border: 1px solid var(--border-glass);
             align-self: flex-start;
             border-bottom-left-radius: 4px;
+        }
+
+        .chip-container {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
         }
 
         .chip-btn {
@@ -659,6 +680,7 @@
             font-weight: 800;
             font-size: 16px;
             box-shadow: 0 4px 10px rgba(197, 88, 53, 0.3);
+            flex-shrink: 0;
         }
 
         .user-info { flex-grow: 1; overflow: hidden; }
@@ -676,6 +698,155 @@
         }
 
         .btn-logout:hover { color: #DC2626; }
+
+        /* ========================================================= */
+        /* --- ADAPTACIÓN RESPONSIVA PARA TELÉFONOS MOVILES --- */
+        /* ========================================================= */
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+                height: 100vh;
+                height: 100dvh; /* Para navegadores móviles modernos */
+                overflow: hidden;
+            }
+
+            /* Nav superior scrollable en móvil */
+            nav {
+                width: 100%;
+                padding: 12px 16px;
+                border-right: none;
+                border-bottom: 1px solid var(--border-glass);
+                box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            }
+
+            .brand-container {
+                padding: 0 0 10px 0;
+                margin-bottom: 10px;
+                border-bottom: none;
+            }
+
+            .brand-name { font-size: 22px; }
+
+            .nav-section {
+                flex-direction: row;
+                overflow-x: auto;
+                padding-bottom: 4px;
+                gap: 8px;
+                scroll-behavior: smooth;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .nav-section::-webkit-scrollbar { display: none; } /* Oculta scrollbar */
+
+            .nav-btn {
+                padding: 8px 14px;
+                font-size: 13px;
+                white-space: nowrap;
+                flex-shrink: 0;
+                gap: 8px;
+            }
+
+            .nav-btn .icon-box {
+                width: 28px;
+                height: 28px;
+                font-size: 12px;
+            }
+
+            .user-profile-card {
+                display: none; /* Ocultar perfil en nav móvil para ganar espacio */
+            }
+
+            /* Área principal */
+            main {
+                padding: 16px;
+                height: 100%;
+                overflow-y: auto;
+            }
+
+            .top-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 14px;
+                padding: 18px 20px;
+                margin-bottom: 20px;
+            }
+
+            .greeting-box h1 { font-size: 20px; }
+
+            .stats-pills {
+                width: 100%;
+                justify-content: space-between;
+                gap: 8px;
+            }
+
+            .stat-pill {
+                flex: 1;
+                justify-content: center;
+                padding: 8px 12px;
+                font-size: 12px;
+            }
+
+            .card {
+                padding: 20px 16px;
+                margin-bottom: 20px;
+                border-radius: var(--radius-md);
+            }
+
+            /* Ajuste de filtros e inputs */
+            .task-toolbar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .filter-tabs {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .filter-btn {
+                flex: 1;
+                padding: 6px 8px;
+                font-size: 12px;
+                text-align: center;
+            }
+
+            .mood-container {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+
+            .mood-btn {
+                padding: 16px 8px;
+            }
+
+            .mood-btn i { font-size: 26px; }
+
+            .chat-box {
+                height: 300px;
+                padding: 14px;
+            }
+
+            .msg {
+                max-width: 90%;
+                font-size: 13.5px;
+            }
+
+            #toast-container {
+                top: 12px; right: 12px; left: 12px;
+            }
+
+            .toast {
+                font-size: 13px;
+                padding: 10px 16px;
+            }
+
+            button.action-btn {
+                width: 100%;
+                padding: 14px 16px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -698,7 +869,7 @@
                 <circle cx="52" cy="50" r="19" fill="#FFFFFF"/>
                 <circle cx="52" cy="50" r="2.5" fill="#C55835"/>
             </svg>
-            <h2 style="font-size: 26px; color: var(--text-main); margin-bottom: 6px;">Bienvenido a Aura</h2>
+            <h2 style="font-size: 24px; color: var(--text-main); margin-bottom: 6px;">Bienvenido a Aura</h2>
             <p style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 24px;">Configura tu perfil para sincronizar tu espacio</p>
             
             <button class="btn-gmail" onclick="loginWithGmailQuick()">
@@ -726,7 +897,7 @@
     <nav>
         <div>
             <div class="brand-container">
-                <svg width="42" height="50" viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <svg width="36" height="42" viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <defs>
                         <linearGradient id="auraGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                             <stop offset="0%" stop-color="#C55835"/>
@@ -763,11 +934,11 @@
                 </button>
                 <button class="nav-btn" onclick="showPage('mood', this)">
                     <div class="icon-box"><i class="fa-regular fa-face-smile"></i></div>
-                    <span>Estado de Ánimo</span>
+                    <span>Ánimo</span>
                 </button>
                 <button class="nav-btn" onclick="showPage('chat', this)">
                     <div class="icon-box"><i class="fa-regular fa-comments"></i></div>
-                    <span>Chatbot Aura</span>
+                    <span>Chatbot</span>
                 </button>
             </div>
         </div>
@@ -886,211 +1057,199 @@
                         <i class="fa-regular fa-face-meh"></i>
                         <span>Pensativo</span>
                     </button>
-                    <button class="mood-btn" onclick="addMood('Estresado', 'fa-regular fa-face-frown', 'linear-gradient(135deg, #B23B23, #E76F51)')">
+                    <button class="mood-btn" onclick="addMood('Cansado', 'fa-regular fa-face-frown', 'linear-gradient(135deg, #E76F51, #264653)')">
                         <i class="fa-regular fa-face-frown"></i>
-                        <span>Estresado</span>
-                    </button>
-                    <button class="mood-btn" onclick="addMood('Exhausto', 'fa-regular fa-face-tired', 'linear-gradient(135deg, #6C5B7B, #C06C84)')">
-                        <i class="fa-regular fa-face-tired"></i>
-                        <span>Exhausto</span>
+                        <span>Cansado</span>
                     </button>
                 </div>
             </div>
-            <h3 style="margin-top: 20px;">Registro de Emociones</h3>
-            <div class="mood-history" id="mood-list" style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px;"></div>
+            <div class="item-list" id="mood-list"></div>
         </div>
 
-        <!-- 5. CHATBOT -->
+        <!-- 5. CHATBOT AURA -->
         <div id="chat-page" class="page">
-            <div class="card" style="max-width: 100%;">
-                <div style="display:flex; gap:10px; margin-bottom: 14px;">
-                    <button class="chip-btn" onclick="sendChipMessage('¿Qué tareas tengo agendadas?')">📅 Tareas agendadas</button>
-                    <button class="chip-btn" onclick="sendChipMessage('¿Cuáles son mis alarmas?')">⏰ Alarmas activas</button>
-                    <button class="chip-btn" onclick="sendChipMessage('Muestra mi última nota')">📝 Última nota</button>
+            <div class="card">
+                <label>Asistente Inteligente Aura</label>
+                <div class="chat-box" id="chat-messages">
+                    <div class="msg bot">¡Hola! Soy tu asistente de Aura Studio. ¿En qué te puedo inspirar u organizar hoy?</div>
                 </div>
-                <div class="chat-box" id="chat-box">
-                    <div class="msg bot" id="bot-welcome-msg">¡Hola! Soy tu asistente Aura. ¿En qué puedo ayudarte hoy?</div>
+                <div class="chip-container">
+                    <button class="chip-btn" onclick="sendQuickChat('¿Cómo organizo mi día?')">¿Cómo organizo mi día?</button>
+                    <button class="chip-btn" onclick="sendQuickChat('Motívame un poco')">Motívame un poco</button>
+                    <button class="chip-btn" onclick="sendQuickChat('Consejo de productividad')">Consejo de productividad</button>
                 </div>
-                <div style="display:flex; gap:12px;">
-                    <input type="text" id="chat-input" placeholder="Escribe a Aura..." onkeypress="handleChatEnter(event)" style="margin:0;">
-                    <button class="action-btn" onclick="sendMessage()">
-                        <i class="fa-solid fa-paper-plane"></i>
-                    </button>
+                <div style="display: flex; gap: 10px;">
+                    <input type="text" id="chat-input" placeholder="Escribe un mensaje..." style="margin-bottom:0;" onkeypress="if(event.key==='Enter') sendChatMessage()">
+                    <button class="action-btn" onclick="sendChatMessage()"><i class="fa-solid fa-paper-plane"></i></button>
                 </div>
             </div>
         </div>
     </main>
 
+    <!-- SCRIPT DE FUNCIONALIDAD COMPLETA -->
     <script>
-        // ESTADO GLOBAL & USUARIO
-        let currentUser = JSON.parse(localStorage.getItem('auraUser')) || null;
-
-        let appData = JSON.parse(localStorage.getItem('auraAssistantData')) || {
-            alarms: [],
-            tasks: [],
-            notes: [],
-            moods: []
+        // ESTADO DE LA APLICACIÓN Y LOCALSTORAGE
+        let state = {
+            user: JSON.parse(localStorage.getItem('aura_user')) || null,
+            alarms: JSON.parse(localStorage.getItem('aura_alarms')) || [],
+            tasks: JSON.parse(localStorage.getItem('aura_tasks')) || [],
+            notes: JSON.parse(localStorage.getItem('aura_notes')) || [],
+            moods: JSON.parse(localStorage.getItem('aura_moods')) || [],
+            filter: 'all'
         };
 
-        let currentTaskFilter = 'all';
+        // INICIALIZACIÓN
+        document.addEventListener('DOMContentLoaded', () => {
+            checkUserSession();
+            renderAlarms();
+            renderTasks();
+            renderNotes();
+            renderMoods();
+            updateStats();
+        });
 
-        // GESTIÓN DE LOGIN Y USUARIO
-        function checkAuth() {
+        function saveState() {
+            localStorage.setItem('aura_user', JSON.stringify(state.user));
+            localStorage.setItem('aura_alarms', JSON.stringify(state.alarms));
+            localStorage.setItem('aura_tasks', JSON.stringify(state.tasks));
+            localStorage.setItem('aura_notes', JSON.stringify(state.notes));
+            localStorage.setItem('aura_moods', JSON.stringify(state.moods));
+            updateStats();
+        }
+
+        // CONTROL DE SESIÓN Y LOGIN
+        function checkUserSession() {
             const loginScreen = document.getElementById('login-screen');
-            if(!currentUser) {
-                loginScreen.classList.remove('hidden');
-            } else {
+            if (state.user) {
                 loginScreen.classList.add('hidden');
-                updateUserProfile();
-                updateHeaderStats();
+                document.getElementById('sidebar-name').innerText = state.user.name;
+                document.getElementById('sidebar-email').innerText = state.user.email;
+                document.getElementById('sidebar-avatar').innerText = state.user.name.charAt(0).toUpperCase();
+                document.getElementById('greeting-title').innerText = `¡Hola, ${state.user.name.split(' ')[0]}!`;
+            } else {
+                loginScreen.classList.remove('hidden');
             }
         }
 
         function loginWithGmailQuick() {
-            // Simulación rápida de Auth con Gmail
-            currentUser = {
-                name: "Alex Rivera",
-                email: "alex.rivera@gmail.com"
-            };
-            localStorage.setItem('auraUser', JSON.stringify(currentUser));
-            showToast("¡Sesión iniciada con Gmail!", "fa-brands fa-google");
-            checkAuth();
+            state.user = { name: "Sofía Martínez", email: "sofia.aura@gmail.com" };
+            saveState();
+            checkUserSession();
+            showToast("Sesión iniciada con Gmail");
         }
 
         function handleManualLogin() {
             const name = document.getElementById('login-name-input').value.trim();
             const email = document.getElementById('login-email-input').value.trim();
-
-            if(!name || !email) {
-                return showToast("Por favor completa tu nombre y correo", "fa-exclamation-circle");
+            if (!name || !email) {
+                showToast("Por favor completa los campos");
+                return;
             }
-
-            if(!email.toLowerCase().includes('@gmail.com') && !email.toLowerCase().includes('@')) {
-                return showToast("Ingresa un correo de Gmail válido", "fa-envelope");
-            }
-
-            currentUser = { name, email };
-            localStorage.setItem('auraUser', JSON.stringify(currentUser));
-            showToast(`¡Bienvenido/a, ${name}!`);
-            checkAuth();
+            state.user = { name, email };
+            saveState();
+            checkUserSession();
+            showToast("¡Bienvenido a tu Studio!");
         }
 
         function logout() {
-            localStorage.removeItem('auraUser');
-            currentUser = null;
-            document.getElementById('login-name-input').value = '';
-            document.getElementById('login-email-input').value = '';
-            checkAuth();
-            showToast("Sesión cerrada correctamente", "fa-arrow-right-from-bracket");
+            state.user = null;
+            localStorage.removeItem('aura_user');
+            checkUserSession();
+            showToast("Sesión cerrada");
         }
 
-        function updateUserProfile() {
-            if(!currentUser) return;
-            // Avatar (Inicial)
-            const initial = currentUser.name.charAt(0).toUpperCase();
-            document.getElementById('sidebar-avatar').innerText = initial;
-            document.getElementById('sidebar-name').innerText = currentUser.name;
-            document.getElementById('sidebar-email').innerText = currentUser.email;
-
-            // Actualizar mensaje de bienvenida en chat
-            const welcomeChat = document.getElementById('bot-welcome-msg');
-            if(welcomeChat) {
-                welcomeChat.innerText = `¡Hola, ${currentUser.name.split(' ')[0]}! Soy tu asistente Aura. ¿En qué puedo ayudarte hoy?`;
-            }
+        // NAVEGACIÓN ENTRE PÁGINAS
+        function showPage(pageId, btnElement) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            
+            document.getElementById(`${pageId}-page`).classList.add('active');
+            if(btnElement) btnElement.classList.add('active');
         }
 
-        function saveData() {
-            localStorage.setItem('auraAssistantData', JSON.stringify(appData));
-            updateHeaderStats();
-        }
-
-        function showToast(message, icon = 'fa-check-circle') {
+        // TOASTS
+        function showToast(msg) {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
             toast.className = 'toast';
-            toast.innerHTML = `<i class="fa-solid ${icon}" style="color: var(--primary);"></i> <span>${message}</span>`;
+            toast.innerHTML = `<i class="fa-solid fa-sparkles" style="color:var(--primary);"></i> <span>${msg}</span>`;
             container.appendChild(toast);
             setTimeout(() => toast.remove(), 3000);
         }
 
-        function updateHeaderStats() {
-            const hour = new Date().getHours();
-            const title = document.getElementById('greeting-title');
-            const firstName = currentUser ? currentUser.name.split(' ')[0] : 'Usuario';
-
-            if (hour < 12) title.innerText = `¡Buenos días, ${firstName}!`;
-            else if (hour < 19) title.innerText = `¡Buenas tardes, ${firstName}!`;
-            else title.innerText = `¡Buenas noches, ${firstName}!`;
-
-            const pendingCount = appData.tasks.filter(t => !t.completed).length;
-            document.getElementById('stat-tasks').innerText = `${pendingCount} Pendientes`;
-            document.getElementById('stat-alarms').innerText = `${appData.alarms.length} Alarmas`;
-        }
-
-        function showPage(pageId, btn) {
-            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-            document.getElementById(pageId + '-page').classList.add('active');
-            btn.classList.add('active');
+        // STATS CONTADORES
+        function updateStats() {
+            const pendingTasks = state.tasks.filter(t => !t.completed).length;
+            document.getElementById('stat-tasks').innerText = `${pendingTasks} Pendientes`;
+            document.getElementById('stat-alarms').innerText = `${state.alarms.length} Alarmas`;
         }
 
         // ALARMAS
         function addAlarm() {
             const time = document.getElementById('alarm-time').value;
-            if(!time) return showToast("Selecciona una hora", "fa-exclamation-circle");
-            appData.alarms.push({ time, active: true, id: Date.now() });
-            saveData();
+            if(!time) return showToast("Selecciona una hora válida");
+            state.alarms.push({ id: Date.now(), time });
+            saveState();
             renderAlarms();
             document.getElementById('alarm-time').value = '';
-            showToast("Alarma configurada");
+            showToast("Alarma agregada");
+        }
+
+        function deleteAlarm(id) {
+            state.alarms = state.alarms.filter(a => a.id !== id);
+            saveState();
+            renderAlarms();
         }
 
         function renderAlarms() {
             const list = document.getElementById('alarm-list');
-            list.innerHTML = '';
-            appData.alarms.forEach(a => {
-                list.innerHTML += `
+            list.innerHTML = state.alarms.map(a => `
                 <div class="item">
-                    <div style="display:flex; align-items:center; gap:14px;">
-                        <i class="fa-regular fa-clock" style="color: var(--primary); font-size: 20px;"></i>
-                        <strong style="font-size: 16px;">${a.time} hs</strong>
+                    <div style="display:flex; align-items:center; gap:12px;">
+                        <i class="fa-regular fa-clock" style="font-size:20px; color:var(--primary);"></i>
+                        <span style="font-size:18px; font-weight:700;">${a.time} hs</span>
                     </div>
-                    <button class="delete-btn" onclick="deleteItem('alarms', ${a.id})">
-                        <i class="fa-regular fa-trash-can"></i>
-                    </button>
-                </div>`;
-            });
+                    <button class="delete-btn" onclick="deleteAlarm(${a.id})"><i class="fa-solid fa-trash"></i></button>
+                </div>
+            `).join('');
         }
 
-        // TAREAS
+        // AGENDA & TAREAS
         function addTask() {
-            const title = document.getElementById('task-title').value;
-            const desc = document.getElementById('task-desc').value;
+            const title = document.getElementById('task-title').value.trim();
+            const desc = document.getElementById('task-desc').value.trim();
             const date = document.getElementById('task-date').value;
             const color = document.getElementById('task-color').value;
 
-            if(!title || !date) return showToast("Completa los datos", "fa-exclamation-circle");
-            
-            appData.tasks.push({ title, desc, date, color, completed: false, id: Date.now() });
-            saveData();
+            if(!title) return showToast("Escribe un título para la tarea");
+
+            state.tasks.push({ id: Date.now(), title, desc, date, color, completed: false });
+            saveState();
             renderTasks();
+
             document.getElementById('task-title').value = '';
             document.getElementById('task-desc').value = '';
             document.getElementById('task-date').value = '';
-            showToast("Tarea agendada");
+            showToast("Tarea guardada");
         }
 
         function toggleTask(id) {
-            const task = appData.tasks.find(t => t.id === id);
+            const task = state.tasks.find(t => t.id === id);
             if(task) {
                 task.completed = !task.completed;
-                saveData();
+                saveState();
                 renderTasks();
             }
         }
 
+        function deleteTask(id) {
+            state.tasks = state.tasks.filter(t => t.id !== id);
+            saveState();
+            renderTasks();
+        }
+
         function setTaskFilter(filter, btn) {
-            currentTaskFilter = filter;
+            state.filter = filter;
             document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
             renderTasks();
@@ -1098,145 +1257,123 @@
 
         function renderTasks() {
             const list = document.getElementById('task-list');
-            list.innerHTML = '';
-            
-            let filtered = appData.tasks;
-            if(currentTaskFilter === 'pending') filtered = appData.tasks.filter(t => !t.completed);
-            if(currentTaskFilter === 'completed') filtered = appData.tasks.filter(t => t.completed);
+            let filtered = state.tasks;
+            if(state.filter === 'pending') filtered = state.tasks.filter(t => !t.completed);
+            if(state.filter === 'completed') filtered = state.tasks.filter(t => t.completed);
 
-            const completedCount = appData.tasks.filter(t => t.completed).length;
-            const percent = appData.tasks.length ? Math.round((completedCount / appData.tasks.length) * 100) : 0;
-            document.getElementById('progress-fill').style.width = percent + '%';
-            document.getElementById('progress-text').innerText = `${percent}% Completado`;
-
-            filtered.sort((a, b) => new Date(a.date) - new Date(b.date)).forEach(t => {
-                const formattedDate = new Date(t.date).toLocaleString('es-ES', { dateStyle: 'short', timeStyle: 'short' });
-                list.innerHTML += `
+            list.innerHTML = filtered.map(t => `
                 <div class="item ${t.completed ? 'completed' : ''}" style="border-left-color: ${t.color}">
                     <div style="display:flex; align-items:center;">
                         <div class="custom-checkbox" onclick="toggleTask(${t.id})">
-                            ${t.completed ? '<i class="fa-solid fa-check" style="font-size:11px;"></i>' : ''}
+                            ${t.completed ? '<i class="fa-solid fa-check" style="font-size:12px;"></i>' : ''}
                         </div>
                         <div>
-                            <strong class="item-title">${t.title}</strong> 
-                            <span style="color: var(--text-muted); font-size: 12px; margin-left: 8px;">
-                                <i class="fa-regular fa-calendar"></i> ${formattedDate}
-                            </span><br>
-                            <span style="color: var(--text-muted); font-size: 13.5px;">${t.desc}</span>
+                            <div class="item-title" style="font-weight:700; font-size:15px;">${t.title}</div>
+                            ${t.desc ? `<div style="font-size:12px; color:var(--text-muted); margin-top:2px;">${t.desc}</div>` : ''}
+                            ${t.date ? `<div style="font-size:11px; color:var(--primary); margin-top:4px;"><i class="fa-regular fa-calendar"></i> ${new Date(t.date).toLocaleString()}</div>` : ''}
                         </div>
                     </div>
-                    <button class="delete-btn" onclick="deleteItem('tasks', ${t.id})">
-                        <i class="fa-regular fa-trash-can"></i>
-                    </button>
-                </div>`;
-            });
+                    <button class="delete-btn" onclick="deleteTask(${t.id})"><i class="fa-solid fa-trash"></i></button>
+                </div>
+            `).join('');
+
+            // Barra de Progreso
+            const total = state.tasks.length;
+            const completed = state.tasks.filter(t => t.completed).length;
+            const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
+            document.getElementById('progress-fill').style.width = `${percent}%`;
+            document.getElementById('progress-text').innerText = `${percent}% Completado`;
         }
 
         // NOTAS
         function addNote() {
-            const text = document.getElementById('note-text').value;
-            if(!text) return showToast("Escribe algo...", "fa-exclamation-circle");
-            appData.notes.push({ text, date: new Date().toLocaleDateString(), id: Date.now() });
-            saveData();
+            const text = document.getElementById('note-text').value.trim();
+            if(!text) return showToast("Escribe algo en tu nota");
+
+            state.notes.push({ id: Date.now(), text, date: new Date().toLocaleDateString() });
+            saveState();
             renderNotes();
             document.getElementById('note-text').value = '';
             showToast("Nota guardada");
         }
 
-        function renderNotes() {
-            const list = document.getElementById('note-list');
-            const search = document.getElementById('note-search')?.value.toLowerCase() || '';
-            list.innerHTML = '';
-            
-            appData.notes.filter(n => n.text.toLowerCase().includes(search)).forEach(n => {
-                list.innerHTML += `
-                <div class="item" style="border-left-color: var(--primary)">
-                    <div>
-                        <small style="color: var(--text-muted); display: block; margin-bottom: 4px;">${n.date}</small>
-                        <span>${n.text}</span>
-                    </div>
-                    <button class="delete-btn" onclick="deleteItem('notes', ${n.id})">
-                        <i class="fa-regular fa-trash-can"></i>
-                    </button>
-                </div>`;
-            });
+        function deleteNote(id) {
+            state.notes = state.notes.filter(n => n.id !== id);
+            saveState();
+            renderNotes();
         }
 
-        // MOOD
-        function addMood(name, iconClass, gradColor) {
-            const date = new Date().toLocaleDateString();
-            appData.moods = appData.moods.filter(m => m.date !== date);
-            appData.moods.push({ name, iconClass, gradColor, date });
-            saveData();
+        function renderNotes() {
+            const search = document.getElementById('note-search').value.toLowerCase();
+            const list = document.getElementById('note-list');
+            const filtered = state.notes.filter(n => n.text.toLowerCase().includes(search));
+
+            list.innerHTML = filtered.map(n => `
+                <div class="item">
+                    <div>
+                        <div style="font-size:14px; font-weight:500; white-space:pre-line;">${n.text}</div>
+                        <div style="font-size:11px; color:var(--text-muted); margin-top:6px;"><i class="fa-regular fa-clock"></i> ${n.date}</div>
+                    </div>
+                    <button class="delete-btn" onclick="deleteNote(${n.id})"><i class="fa-solid fa-trash"></i></button>
+                </div>
+            `).join('');
+        }
+
+        // ESTADO DE ÁNIMO
+        function addMood(label, iconClass, bgGradient) {
+            state.moods.unshift({ id: Date.now(), label, iconClass, bgGradient, time: new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}) });
+            saveState();
             renderMoods();
-            showToast(`Ánimo: ${name}`);
+            showToast(`Estado guardado: ${label}`);
         }
 
         function renderMoods() {
             const list = document.getElementById('mood-list');
-            list.innerHTML = '';
-            appData.moods.slice(-8).forEach(m => {
-                list.innerHTML += `
-                <div class="mood-badge" style="background: ${m.gradColor}">
-                    <i class="${m.iconClass}"></i> ${m.date}: ${m.name}
-                </div>`;
-            });
+            list.innerHTML = state.moods.map(m => `
+                <div class="item">
+                    <div class="mood-badge" style="background:${m.bgGradient}">
+                        <i class="${m.iconClass}"></i> ${m.label}
+                    </div>
+                    <span style="font-size:12px; font-weight:700; color:var(--text-muted);">${m.time}</span>
+                </div>
+            `).join('');
         }
 
-        // CHATBOT
-        function handleChatEnter(e) { if(e.key === 'Enter') sendMessage(); }
-        function sendChipMessage(txt) { document.getElementById('chat-input').value = txt; sendMessage(); }
-
-        function sendMessage() {
+        // CHATBOT INTELIGENTE
+        function sendChatMessage() {
             const input = document.getElementById('chat-input');
             const msg = input.value.trim();
             if(!msg) return;
 
-            addChatMessage(msg, 'user');
+            appendMsg(msg, 'user');
             input.value = '';
 
             setTimeout(() => {
-                const response = generateBotResponse(msg.toLowerCase());
-                addChatMessage(response, 'bot');
-            }, 500);
+                let reply = "Recibido. Estoy aquí para ayudarte a mantener la concentración y la inspiración.";
+                if(msg.toLowerCase().includes('día') || msg.toLowerCase().includes('organizo')) {
+                    reply = "Te sugiero dividir tus tareas en 3 grandes bloques: Prioritario por la mañana, Operativo por la tarde y Descanso activo al final.";
+                } else if(msg.toLowerCase().includes('motiv')) {
+                    reply = "Haz hoy lo que tu 'yo' del futuro te agradecerá con orgullo. ¡Sigue adelante!";
+                } else if(msg.toLowerCase().includes('productivid')) {
+                    reply = "Aplica la regla de los 2 minutos: Si una tarea lleva menos de 2 minutos, hazla ahora mismo.";
+                }
+                appendMsg(reply, 'bot');
+            }, 600);
         }
 
-        function addChatMessage(text, sender) {
-            const box = document.getElementById('chat-box');
-            box.innerHTML += `<div class="msg ${sender}">${text}</div>`;
-            box.scrollTop = box.scrollHeight;
+        function sendQuickChat(text) {
+            document.getElementById('chat-input').value = text;
+            sendChatMessage();
         }
 
-        function generateBotResponse(msg) {
-            const firstName = currentUser ? currentUser.name.split(' ')[0] : '';
-            if (msg.includes('alarma')) {
-                return appData.alarms.length ? `${firstName}, tienes ${appData.alarms.length} alarma(s): ` + appData.alarms.map(a => a.time + ' hs').join(', ') : `${firstName}, no tienes alarmas configuradas.`;
-            }
-            if (msg.includes('tarea') || msg.includes('agenda')) {
-                const pending = appData.tasks.filter(t => !t.completed);
-                return pending.length ? `${firstName}, tienes ${pending.length} tarea(s) pendiente(s): ` + pending.map(t => t.title).join(', ') : `¡Genial ${firstName}! No tienes tareas pendientes.`;
-            }
-            if (msg.includes('nota')) {
-                return appData.notes.length ? `Tu última nota guardada dice: "${appData.notes[appData.notes.length-1].text}"` : "No tienes notas guardadas aún.";
-            }
-            return `Puedo ayudarte a revisar tus 'alarmas', 'tareas' o 'notas', ${firstName}. ¿Qué te gustaría consultar?`;
+        function appendMsg(text, type) {
+            const container = document.getElementById('chat-messages');
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `msg ${type}`;
+            msgDiv.innerText = text;
+            container.appendChild(msgDiv);
+            container.scrollTop = container.scrollHeight;
         }
-
-        function deleteItem(category, id) {
-            appData[category] = appData[category].filter(item => item.id !== id);
-            saveData();
-            if(category === 'alarms') renderAlarms();
-            if(category === 'tasks') renderTasks();
-            if(category === 'notes') renderNotes();
-            showToast("Eliminado con éxito");
-        }
-
-        // Inicialización
-        checkAuth();
-        renderAlarms();
-        renderTasks();
-        renderNotes();
-        renderMoods();
     </script>
 </body>
 </html>
